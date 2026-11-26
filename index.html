@@ -390,7 +390,7 @@
       z-index: 20;
       align-items: center;
       justify-content: center;
-      padding: clamp(10px, 2vh, 22px) clamp(14px, 3vw, 32px);
+      padding: clamp(8px, 1.6vh, 18px) clamp(12px, 2.5vw, 28px);
       font-family: "Caveat", "Lora", Georgia, cursive;
     }
 
@@ -408,7 +408,7 @@
       background-size: cover;
       background-position: center;
       background-color: #23170f;
-      filter: saturate(1.08) brightness(1.06);
+      filter: saturate(1.12) brightness(1.1);
       pointer-events: none;
     }
 
@@ -459,9 +459,9 @@
       z-index: 2;
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(15, 10, 6, 0.22) 0%,
-        rgba(15, 10, 6, 0.06) 58%,
-        rgba(15, 10, 6, 0.28) 100%
+        rgba(15, 10, 6, 0.08) 0%,
+        rgba(15, 10, 6, 0.02) 60%,
+        rgba(15, 10, 6, 0.18) 100%
       );
       pointer-events: none;
       transition: opacity 0.45s ease;
@@ -508,20 +508,21 @@
       }
     }
 
+    /* Лёгкая полупрозрачная карточка, чтобы фон зала оставался хорошо виден */
     .stage1-scene .quiz-card {
       position: relative;
       z-index: 5;
-      width: min(90vw, 500px);
-      max-height: 84dvh;
+      width: min(88vw, 480px);
+      max-height: 82dvh;
       overflow-y: auto;
-      border-radius: 18px;
-      padding: clamp(14px, 2.3vh, 22px) clamp(16px, 2.6vw, 24px);
-      background: linear-gradient(160deg, rgba(34, 22, 13, 0.76) 0%, rgba(18, 12, 8, 0.82) 100%);
-      border: 1px solid rgba(253, 224, 71, 0.38);
+      border-radius: 16px;
+      padding: clamp(11px, 1.8vh, 18px) clamp(14px, 2.2vw, 20px);
+      background: linear-gradient(160deg, rgba(28, 18, 11, 0.48) 0%, rgba(15, 10, 7, 0.56) 100%);
+      border: 1px solid rgba(253, 224, 71, 0.42);
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.65),
-        inset 0 0 20px rgba(251, 191, 36, 0.06);
-      backdrop-filter: blur(7px);
+        0 14px 34px rgba(0, 0, 0, 0.45),
+        inset 0 0 16px rgba(251, 191, 36, 0.06);
+      backdrop-filter: blur(3px);
       transition: opacity 0.35s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -541,10 +542,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       font-family: "Marck Script", "Caveat", cursive;
-      font-size: clamp(16px, 2.4vh, 20px);
-      color: #fcd34d;
+      font-size: clamp(15px, 2.2vh, 19px);
+      color: #fde68a;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       letter-spacing: 0.02em;
     }
 
@@ -557,7 +559,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(254, 243, 199, 0.24);
+      background: rgba(254, 243, 199, 0.3);
       transition: background 0.25s ease, transform 0.25s ease;
     }
 
@@ -571,40 +573,41 @@
     }
 
     .stage1-scene .quiz-question {
-      margin: 0 0 11px;
+      margin: 0 0 8px;
       font-family: "Marck Script", "Caveat", cursive;
-      font-size: clamp(20px, 3.4vh, 27px);
+      font-size: clamp(18.5px, 3vh, 25px);
       font-weight: 400;
-      line-height: 1.24;
-      color: #fef3c7;
-      text-shadow: 0 2px 10px rgba(251, 191, 36, 0.16);
+      line-height: 1.18;
+      color: #fffbeb;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .stage1-scene .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .stage1-scene .quiz-option-btn {
       width: 100%;
       text-align: left;
-      border: 1px solid rgba(253, 224, 71, 0.3);
-      border-radius: 12px;
-      padding: clamp(8px, 1.3vh, 11px) 14px;
-      background: rgba(255, 248, 225, 0.07);
+      border: 1px solid rgba(253, 224, 71, 0.36);
+      border-radius: 11px;
+      padding: clamp(6px, 1vh, 9px) 12px;
+      background: rgba(20, 13, 8, 0.45);
       color: #fef3c7;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
       font-family: "Caveat", "Lora", cursive;
-      font-size: clamp(17px, 2.5vh, 21px);
+      font-size: clamp(16px, 2.3vh, 20px);
       font-weight: 500;
-      line-height: 1.24;
+      line-height: 1.18;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
     }
 
     .stage1-scene .quiz-option-btn:hover:not(:disabled) {
-      background: rgba(251, 191, 36, 0.17);
-      border-color: rgba(253, 224, 71, 0.68);
+      background: rgba(251, 191, 36, 0.22);
+      border-color: rgba(253, 224, 71, 0.75);
     }
 
     .stage1-scene .quiz-option-btn:active:not(:disabled) {
@@ -612,28 +615,29 @@
     }
 
     .stage1-scene .quiz-option-btn.selected {
-      background: rgba(190, 242, 100, 0.2);
+      background: rgba(190, 242, 100, 0.25);
       border-color: #bef264;
       color: #ecfccb;
       font-weight: 700;
     }
 
     .stage1-scene .quiz-option-btn:disabled:not(.selected) {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: default;
     }
 
     .stage1-scene .quiz-reply-box {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 11px;
-      background: rgba(251, 191, 36, 0.14);
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(20, 13, 8, 0.58);
       border-left: 3px solid #fbbf24;
       color: #fde68a;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
       font-family: "Caveat", "Lora", cursive;
-      font-size: clamp(17px, 2.45vh, 20.5px);
+      font-size: clamp(16px, 2.3vh, 19.5px);
       font-weight: 500;
-      line-height: 1.26;
+      line-height: 1.2;
       display: none;
     }
 
@@ -642,11 +646,11 @@
     }
 
     .stage1-scene .auto-progress-track {
-      margin-top: 9px;
+      margin-top: 7px;
       height: 3px;
       width: 100%;
       border-radius: 999px;
-      background: rgba(254, 243, 199, 0.14);
+      background: rgba(254, 243, 199, 0.18);
       overflow: hidden;
       display: none;
     }
@@ -671,27 +675,29 @@
     }
 
     .stage1-scene .summary-title {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: "Marck Script", "Caveat", cursive;
-      font-size: clamp(22px, 3.6vh, 29px);
+      font-size: clamp(20px, 3.2vh, 27px);
       font-weight: 400;
       color: #fde68a;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
     .stage1-scene .summary-text {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: "Caveat", "Lora", cursive;
-      font-size: clamp(17.5px, 2.6vh, 21.5px);
-      line-height: 1.3;
-      color: #fef3c7;
+      font-size: clamp(16.5px, 2.4vh, 20.5px);
+      line-height: 1.24;
+      color: #fffbeb;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     .stage1-scene .btn-continue {
       border: none;
       border-radius: 12px;
-      padding: 9px 20px;
+      padding: 8px 18px;
       font-family: "Caveat", "Lora", cursive;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: #191107;
       background: linear-gradient(135deg, #bef264 0%, #fbbf24 100%);
@@ -709,16 +715,39 @@
       justify-content: flex-end;
     }
 
+    @media (orientation: landscape) and (max-height: 540px) {
+      .stage1-scene .quiz-card {
+        width: min(82vw, 520px);
+        max-height: 86dvh;
+        padding: 9px 16px;
+        background: linear-gradient(160deg, rgba(24, 15, 9, 0.4) 0%, rgba(14, 9, 6, 0.48) 100%);
+      }
+
+      .stage1-scene .quiz-question {
+        margin-bottom: 6px;
+        font-size: clamp(17px, 4.1vh, 22px);
+      }
+
+      .stage1-scene .quiz-options {
+        gap: 5px;
+      }
+
+      .stage1-scene .quiz-option-btn {
+        padding: 5px 11px;
+        font-size: clamp(15px, 3.6vh, 18px);
+      }
+    }
+
     /* ==================== ЭТАП 2 — ТЁПЛЫЕ ВОСПОМИНАНИЯ ==================== */
     .stage2-scene {
       z-index: 30;
       align-items: center;
       justify-content: center;
       padding:
-        max(8px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(8px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
+        max(6px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
       background: #120e0b;
       color: #fef3c7;
       font-family: "Caveat", "Lora", Georgia, cursive;
@@ -792,14 +821,14 @@
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       height: 100%;
-      max-height: 760px;
+      max-height: 780px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
@@ -832,11 +861,13 @@
       flex: 1 1 auto;
       min-height: 0;
       width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    /* Рамка фото и видео строится по высоте экрана и не сжимается в крошечный прямоугольник */
     .stage2-scene .photo-frame {
       position: relative;
       height: 100%;
@@ -850,6 +881,7 @@
         0 18px 46px rgba(0, 0, 0, 0.78),
         0 0 28px rgba(251, 191, 36, 0.16);
       background: #1f150d;
+      transition: width 0.45s ease, height 0.45s ease, border-radius 0.45s ease;
     }
 
     .stage2-scene .childhood-photo {
@@ -1004,6 +1036,14 @@
       pointer-events: none;
     }
 
+    /* Во время воспроизведения видео увеличиваем рамку, чтобы ролик был крупным и выразительным */
+    .stage2-layout.video-playing .photo-frame {
+      height: min(94dvh, 96vw);
+      max-width: min(92vw, 760px);
+      aspect-ratio: auto;
+      width: min(86vw, 680px);
+    }
+
     .stage2-scene .post-video-bar {
       position: relative;
       z-index: 6;
@@ -1070,46 +1110,109 @@
       transform: scale(0.97);
     }
 
-    @media (orientation: landscape) and (max-height: 520px) {
+    /* В горизонтальном положении телефона размещаем карточку сбоку или компактно снизу, чтобы фото/видео было большим */
+    @media (orientation: landscape) and (max-height: 540px) {
       .stage2-scene .stage2-layout {
-        gap: 5px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(210px, 0.85fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+          "header caption"
+          "photo  caption"
+          "photo  controls";
+        align-items: center;
+        justify-items: center;
+        gap: 6px 14px;
+        max-width: 100%;
+        height: 100%;
+      }
+
+      .stage2-scene .stage2-header {
+        grid-area: header;
+        width: 100%;
       }
 
       .stage2-scene .stage2-title {
-        font-size: clamp(19px, 4.2vh, 24px);
+        font-size: clamp(18px, 4.4vh, 23px);
       }
 
       .stage2-scene .stage2-counter {
-        font-size: clamp(14px, 3.2vh, 17px);
+        font-size: clamp(13.5px, 3.4vh, 16.5px);
+      }
+
+      .stage2-scene .photo-stage {
+        grid-area: photo;
+        height: 100%;
+        width: 100%;
       }
 
       .stage2-scene .photo-frame {
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
         border-radius: 12px;
       }
 
       .stage2-scene .caption-panel {
-        width: min(94vw, 680px);
-        min-height: 62px;
-        padding: 6px 14px;
+        grid-area: caption;
+        width: 100%;
+        min-height: 0;
+        height: 100%;
+        max-height: 100%;
+        padding: 10px 14px;
         border-radius: 12px;
+        justify-content: center;
       }
 
       .stage2-scene .caption-label {
-        font-size: clamp(15px, 3.4vh, 18px);
+        font-size: clamp(16px, 4vh, 20px);
+        margin-bottom: 3px;
       }
 
       .stage2-scene .caption-text {
-        font-size: clamp(15px, 3.3vh, 18px);
-        line-height: 1.15;
+        font-size: clamp(15px, 3.7vh, 19px);
+        line-height: 1.22;
       }
 
       .stage2-scene .caption-hint {
-        font-size: clamp(13.5px, 2.9vh, 15.5px);
+        font-size: clamp(13.5px, 3.2vh, 16px);
       }
 
       .stage2-scene .post-video-bar {
-        padding: 5px 12px;
-        gap: 10px;
+        grid-area: controls;
+        width: 100%;
+        padding: 6px 10px;
+        gap: 8px;
+      }
+
+      /* Во время воспроизведения видео разворачиваем сцену в один широкий фокус на видео */
+      .stage2-scene .stage2-layout.video-playing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .stage2-scene .stage2-layout.video-playing .photo-stage {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
+
+      .stage2-scene .stage2-layout.video-playing .photo-frame {
+        height: 100%;
+        width: auto;
+        max-width: min(92vw, 760px);
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+      }
+
+      .stage2-scene .stage2-layout.video-playing .post-video-bar {
+        width: auto;
+        padding: 6px 14px;
       }
     }
 
