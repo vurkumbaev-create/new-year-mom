@@ -508,7 +508,6 @@
       }
     }
 
-    /* Лёгкая полупрозрачная карточка, чтобы фон зала оставался хорошо виден */
     .stage1-scene .quiz-card {
       position: relative;
       z-index: 5;
@@ -715,17 +714,25 @@
       justify-content: flex-end;
     }
 
+    /* Сдвигаем карточку чуть правее в горизонтальном положении, чтобы слева лучше просматривалась Фаня */
     @media (orientation: landscape) and (max-height: 540px) {
+      .stage1-scene {
+        justify-content: flex-end;
+        padding-right: clamp(16px, 4vw, 40px);
+        padding-left: clamp(12px, 3vw, 32px);
+      }
+
       .stage1-scene .quiz-card {
-        width: min(82vw, 520px);
+        width: min(64vw, 440px);
+        margin-left: auto;
         max-height: 86dvh;
-        padding: 9px 16px;
-        background: linear-gradient(160deg, rgba(24, 15, 9, 0.4) 0%, rgba(14, 9, 6, 0.48) 100%);
+        padding: 9px 15px;
+        background: linear-gradient(160deg, rgba(24, 15, 9, 0.42) 0%, rgba(14, 9, 6, 0.5) 100%);
       }
 
       .stage1-scene .quiz-question {
         margin-bottom: 6px;
-        font-size: clamp(17px, 4.1vh, 22px);
+        font-size: clamp(16.5px, 3.9vh, 21px);
       }
 
       .stage1-scene .quiz-options {
@@ -733,8 +740,8 @@
       }
 
       .stage1-scene .quiz-option-btn {
-        padding: 5px 11px;
-        font-size: clamp(15px, 3.6vh, 18px);
+        padding: 5px 10px;
+        font-size: clamp(14.5px, 3.5vh, 17.5px);
       }
     }
 
@@ -867,7 +874,6 @@
       justify-content: center;
     }
 
-    /* Рамка фото и видео строится по высоте экрана и не сжимается в крошечный прямоугольник */
     .stage2-scene .photo-frame {
       position: relative;
       height: 100%;
@@ -1032,16 +1038,16 @@
 
     .stage2-layout.video-playing .stage2-header,
     .stage2-layout.video-playing .caption-panel {
-      opacity: 0;
-      pointer-events: none;
+      display: none;
     }
 
-    /* Во время воспроизведения видео увеличиваем рамку, чтобы ролик был крупным и выразительным */
+    /* Во время воспроизведения видео рамка занимает доступное пространство без схлопывания */
     .stage2-layout.video-playing .photo-frame {
-      height: min(94dvh, 96vw);
-      max-width: min(92vw, 760px);
-      aspect-ratio: auto;
       width: min(86vw, 680px);
+      max-width: 92vw;
+      height: min(84dvh, 520px);
+      max-height: 100%;
+      aspect-ratio: auto;
     }
 
     .stage2-scene .post-video-bar {
@@ -1110,7 +1116,6 @@
       transform: scale(0.97);
     }
 
-    /* В горизонтальном положении телефона размещаем карточку сбоку или компактно снизу, чтобы фото/видео было большим */
     @media (orientation: landscape) and (max-height: 540px) {
       .stage2-scene .stage2-layout {
         display: grid;
@@ -1186,33 +1191,39 @@
         gap: 8px;
       }
 
-      /* Во время воспроизведения видео разворачиваем сцену в один широкий фокус на видео */
+      /* В горизонтальном положении при запуске видео — явные ширина и высота без схлопывания */
       .stage2-scene .stage2-layout.video-playing {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 6px;
+        max-width: 100%;
+        height: 100%;
       }
 
       .stage2-scene .stage2-layout.video-playing .photo-stage {
         flex: 1 1 auto;
         width: 100%;
-        height: 100%;
         min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .stage2-scene .stage2-layout.video-playing .photo-frame {
-        height: 100%;
-        width: auto;
-        max-width: min(92vw, 760px);
-        aspect-ratio: 4 / 3;
+        width: min(76vw, 620px);
+        height: min(82dvh, 420px);
+        max-width: 92vw;
+        max-height: 100%;
+        aspect-ratio: auto;
         border-radius: 14px;
       }
 
       .stage2-scene .stage2-layout.video-playing .post-video-bar {
+        flex-shrink: 0;
         width: auto;
-        padding: 6px 14px;
+        padding: 5px 14px;
       }
     }
 
