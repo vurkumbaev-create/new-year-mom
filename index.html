@@ -662,7 +662,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #fbbf24 0%, #bef264 100%);
-      transition: width 2s linear;
+      transition: width 4s linear;
     }
 
     .stage1-scene .quiz-summary {
@@ -714,7 +714,6 @@
       justify-content: flex-end;
     }
 
-    /* Сдвигаем карточку чуть правее в горизонтальном положении, чтобы слева лучше просматривалась Фаня */
     @media (orientation: landscape) and (max-height: 540px) {
       .stage1-scene {
         justify-content: flex-end;
@@ -874,6 +873,7 @@
       justify-content: center;
     }
 
+    /* Единая рамка для фото и видео: размер и пропорции не меняются при запуске видео */
     .stage2-scene .photo-frame {
       position: relative;
       height: 100%;
@@ -887,7 +887,6 @@
         0 18px 46px rgba(0, 0, 0, 0.78),
         0 0 28px rgba(251, 191, 36, 0.16);
       background: #1f150d;
-      transition: width 0.45s ease, height 0.45s ease, border-radius 0.45s ease;
     }
 
     .stage2-scene .childhood-photo {
@@ -1038,16 +1037,8 @@
 
     .stage2-layout.video-playing .stage2-header,
     .stage2-layout.video-playing .caption-panel {
-      display: none;
-    }
-
-    /* Во время воспроизведения видео рамка занимает доступное пространство без схлопывания */
-    .stage2-layout.video-playing .photo-frame {
-      width: min(86vw, 680px);
-      max-width: 92vw;
-      height: min(84dvh, 520px);
-      max-height: 100%;
-      aspect-ratio: auto;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .stage2-scene .post-video-bar {
@@ -1189,41 +1180,6 @@
         width: 100%;
         padding: 6px 10px;
         gap: 8px;
-      }
-
-      /* В горизонтальном положении при запуске видео — явные ширина и высота без схлопывания */
-      .stage2-scene .stage2-layout.video-playing {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        max-width: 100%;
-        height: 100%;
-      }
-
-      .stage2-scene .stage2-layout.video-playing .photo-stage {
-        flex: 1 1 auto;
-        width: 100%;
-        min-height: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .stage2-scene .stage2-layout.video-playing .photo-frame {
-        width: min(76vw, 620px);
-        height: min(82dvh, 420px);
-        max-width: 92vw;
-        max-height: 100%;
-        aspect-ratio: auto;
-        border-radius: 14px;
-      }
-
-      .stage2-scene .stage2-layout.video-playing .post-video-bar {
-        flex-shrink: 0;
-        width: auto;
-        padding: 5px 14px;
       }
     }
 
@@ -2276,7 +2232,7 @@
     const stage1Config = {
       backgroundImage: "stage1_room_bg.jpg",
       transitionVideoSrc: "transition_stage1_stage2.mp4",
-      autoAdvanceDelayMs: 2000,
+      autoAdvanceDelayMs: 4000,
       questions: [
         {
           question: "Ну что, новогоднее настроение в нашем уютном зале уже завезли?",
@@ -2509,7 +2465,7 @@
     const stage2Config = {
       photoSrc: "мама1.jpg",
       revivalVideoSrc: "stage2_revival.mp4",
-      revivalDelayMs: 3000,
+      revivalDelayMs: 5000,
       spots: [
         {
           id: "cap",
