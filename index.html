@@ -1230,8 +1230,30 @@
       z-index: 1;
     }
 
-    #closeVideo {
+    #openStillOverlay {
       z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    #openStillOverlay.visible {
+      opacity: 1;
+    }
+
+    #coverOverlay {
+      z-index: 3;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    #coverOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #closeVideo {
+      z-index: 4;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -1242,7 +1264,7 @@
     }
 
     #closeStillOverlay {
-      z-index: 3;
+      z-index: 5;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -1252,22 +1274,12 @@
       opacity: 1;
     }
 
-    #coverOverlay {
-      z-index: 4;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    #coverOverlay.hidden {
-      opacity: 0;
-    }
-
     .stage3-open-btn-wrap {
       position: absolute;
       bottom: calc(clamp(20px, 5vh, 52px) + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 7;
+      z-index: 9;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -1305,7 +1317,7 @@
 
     .spread-content {
       position: absolute;
-      z-index: 5;
+      z-index: 6;
       left: 50%;
       top: 52.5%;
       transform: translate(-50%, -50%) translateY(8px);
@@ -1403,7 +1415,7 @@
     .closing-screen {
       position: absolute;
       inset: 0;
-      z-index: 6;
+      z-index: 7;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -1750,6 +1762,7 @@
   <!-- ==================== ЭТАП 3 — КНИГА, СТОП-КАДР И ФИНАЛ ==================== -->
   <div class="app-stage stage3-scene" id="stage3Scene">
     <video id="openVideo" class="stage3-media" muted playsinline preload="auto"></video>
+    <img id="openStillOverlay" class="stage3-media" alt="Стоп-кадр открытой книги" />
     <video id="closeVideo" class="stage3-media" muted playsinline preload="auto"></video>
     <img id="closeStillOverlay" class="stage3-media" alt="Стоп-кадр закрытой книги" />
     <img id="coverOverlay" class="stage3-media" alt="Закрытая книга" />
@@ -2293,6 +2306,7 @@
     const stage3Config = {
       coverImage: "cover_family.jpg",
       openVideo: "book_open.mp4",
+      openFrameImage: "open_frame.jpg",
       closeVideo: "book_close.mp4",
       closeFrameImage: "close_frame.jpg",
       closingTitle: "С НОВЫМ\nГОДОМ!",
@@ -2311,6 +2325,7 @@
     };
 
     const openVideo = document.getElementById("openVideo");
+    const openStillOverlay = document.getElementById("openStillOverlay");
     const closeVideo = document.getElementById("closeVideo");
     const closeStillOverlay = document.getElementById("closeStillOverlay");
     const coverOverlay = document.getElementById("coverOverlay");
@@ -2340,6 +2355,7 @@
     let sparks = [];
 
     coverOverlay.src = stage3Config.coverImage;
+    if (openStillOverlay) openStillOverlay.src = stage3Config.openFrameImage;
     closeStillOverlay.src = stage3Config.closeFrameImage;
     openVideo.src = stage3Config.openVideo;
     openVideo.loop = false;
@@ -2376,6 +2392,14 @@
     wishSignature.textContent = stage3Config.wishSignature;
     closingTitle.textContent = stage3Config.closingTitle;
     closingSubtitle.textContent = stage3Config.closingSubtitle;
+
+    function showOpenFrame() {
+      if (openStillOverlay) openStillOverlay.classList.add("visible");
+    }
+
+    function hideOpenFrame() {
+      if (openStillOverlay) openStillOverlay.classList.remove("visible");
+    }
 
     function resizeFireworks() {
       if (!fwCanvas || !fwCtx) return;
@@ -2487,6 +2511,9 @@
       clearTimeout(closeTimer);
       stopFireworksLoop();
       finaleStarted = false;
+      hideOpenFrame();
+      coverOverlay.style.display = "";
+      coverOverlay.classList.remove("hidden");
       closingScreen.classList.remove("visible");
       closingScreen.setAttribute("aria-hidden", "true");
       closeStillOverlay.classList.remove("visible");
@@ -2498,9 +2525,13 @@
         openVideo.currentTime = 0;
         await openVideo.play();
         coverOverlay.classList.add("hidden");
+        coverOverlay.style.display = "none";
       } catch (err) {
         coverOverlay.classList.add("hidden");
+        coverOverlay.style.display = "none";
+        showOpenFrame();
         showSpreadContent();
+        isOpening = false;
       }
     });
 
@@ -2509,10 +2540,12 @@
         openVideo.currentTime = Math.max(0, openVideo.duration - 0.02);
       }
       openVideo.pause();
+      showOpenFrame();
 
       clearTimeout(contentTimer);
       contentTimer = setTimeout(() => {
         showSpreadContent();
+        isOpening = false;
       }, stage3Config.contentDelayMs);
     });
 
@@ -2530,6 +2563,7 @@
       closingScreen.classList.add("visible");
       closingScreen.setAttribute("aria-hidden", "false");
       startFireworksLoop();
+      isClosing = false;
 
       if (!stage3Config.loopFinaleForever && stage3Config.nextStageUrl) {
         setTimeout(() => {
@@ -2549,6 +2583,7 @@
 
       clearTimeout(closeTimer);
       closeTimer = setTimeout(async () => {
+        hideOpenFrame();
         if (hasCloseVideo) {
           try {
             closeVideo.currentTime = 0;
